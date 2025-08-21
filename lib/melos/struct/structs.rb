@@ -494,8 +494,8 @@ class Melos::Struct::GroupInfo < Melos::Struct::Base
     )
   end
 
-  def sign(suite, signer_private)
-    Melos::Crypto.sign_with_label(suite, signer_private_key, "GroupInfoTBS", group_info_tbs.raw)
+  def sign(suite, signer_private_key)
+    @signature = Melos::Crypto.sign_with_label(suite, signer_private_key, "GroupInfoTBS", group_info_tbs.raw)
   end
 
   def verify(suite, signer_public_key)
